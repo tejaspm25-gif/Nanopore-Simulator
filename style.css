@@ -19,44 +19,63 @@ body {
     color: var(--text);
 }
 
+/* HEADER */
+
 header {
     text-align: center;
-    padding: 30px 20px;
+    padding: 15px 10px;
     border-bottom: 1px solid var(--border);
 }
 
 header h1 {
     margin: 0;
     color: var(--accent);
-    font-size: 30px;
+    font-size: 26px;
 }
 
 header p {
+    margin: 7px 0 0;
     color: var(--muted);
-    margin-bottom: 0;
+    font-size: 13px;
 }
+
+/* TWO COLUMN DASHBOARD */
 
 .container {
-    max-width: 1400px;
-    margin: 25px auto;
-    padding: 0 20px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 12px auto;
+    padding: 0 12px;
+
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 12px;
+    align-items: start;
 }
 
+/* PANELS */
+
 .panel {
+    min-width: 0;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 10px;
+    padding: 14px;
 }
 
 h2 {
+    margin: 0 0 12px;
     font-size: 19px;
-    margin-top: 0;
-    margin-bottom: 20px;
 }
+
+.section-title {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 15px 0 10px;
+}
+
+/* CANVAS */
 
 canvas {
     display: block;
@@ -64,25 +83,37 @@ canvas {
     height: auto;
     background: #0a1626;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 7px;
 }
+
+#nanoporeCanvas {
+    max-height: 300px;
+    object-fit: contain;
+}
+
+#graphCanvas {
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* LEGEND */
 
 .legend {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 18px;
-    font-size: 13px;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 12px;
     color: var(--muted);
 }
 
 .dot {
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    margin-right: 5px;
+    margin-right: 4px;
 }
 
 .potassium {
@@ -101,16 +132,18 @@ canvas {
     background: #94a3b8;
 }
 
+/* EXPERIMENTAL CONTROLS */
+
 .control {
-    margin-bottom: 28px;
+    margin-bottom: 12px;
 }
 
 .control label {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 14px;
-    margin-bottom: 12px;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 5px;
 }
 
 .control label span {
@@ -122,20 +155,24 @@ input[type="range"] {
     width: 100%;
     accent-color: var(--accent);
     cursor: pointer;
+    margin: 0;
 }
+
+/* BUTTONS */
 
 .buttons {
     display: flex;
-    gap: 8px;
+    gap: 7px;
+    margin-top: 10px;
 }
 
 button {
     flex: 1;
     border: none;
-    border-radius: 7px;
-    padding: 12px;
+    border-radius: 6px;
+    padding: 10px 5px;
     color: white;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     transition: opacity 0.2s;
@@ -149,35 +186,51 @@ button:hover {
     background: #0284c7;
 }
 
-#pauseBtn {
-    background: #475569;
-}
-
+#pauseBtn,
 #resetBtn {
     background: #475569;
 }
 
 .dna-button {
     width: 100%;
-    margin-top: 12px;
+    margin-top: 8px;
     background: #be185d;
 }
 
+/* STATUS */
+
+#status {
+    margin-top: 10px;
+    padding: 8px;
+    background: #0a1626;
+    border-radius: 6px;
+    text-align: center;
+    color: #2dd4bf;
+    font-size: 12px;
+}
+
+/* OUTPUT MEASUREMENTS */
+
 .readings {
     display: grid;
-    gap: 10px;
-    margin-top: 20px;
+    grid-template-columns: 1fr;
+    gap: 8px;
 }
 
 .reading {
     background: #0a1626;
     border: 1px solid var(--border);
-    padding: 12px 15px;
-    border-radius: 8px;
+    padding: 10px 12px;
+    border-radius: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .reading p {
-    margin: 0 0 7px;
+    margin: 0;
     font-size: 13px;
     color: var(--muted);
 }
@@ -185,47 +238,61 @@ button:hover {
 .reading h3 {
     margin: 0;
     color: #2dd4bf;
-    font-size: 24px;
+    font-size: 22px;
+    white-space: nowrap;
 }
 
-#status {
-    margin-top: 18px;
+/* SCIENTIFIC EXPLANATION */
+
+.explanation {
+    margin-top: 12px;
     padding: 12px;
     background: #0a1626;
-    border-radius: 7px;
-    text-align: center;
-    color: #2dd4bf;
+    border-left: 3px solid var(--accent);
+    border-radius: 5px;
+}
+
+.explanation h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
     font-size: 14px;
 }
 
-.graph-panel {
-    grid-column: 1 / -1;
-}
-
-footer {
-    padding: 20px;
-    text-align: center;
+.explanation p {
+    margin: 5px 0;
     color: var(--muted);
     font-size: 12px;
+    line-height: 1.5;
 }
 
-@media (max-width: 850px) {
+/* FOOTER */
+
+footer {
+    padding: 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
 
     .container {
         grid-template-columns: 1fr;
-        padding: 0 12px;
+        padding: 0 8px;
     }
 
     header h1 {
-        font-size: 24px;
+        font-size: 21px;
     }
 
     .panel {
-        padding: 15px;
+        padding: 10px;
     }
 
-    .graph-panel {
-        grid-column: auto;
+    .reading h3 {
+        font-size: 19px;
     }
 
 }

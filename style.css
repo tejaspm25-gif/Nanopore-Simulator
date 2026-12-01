@@ -1,0 +1,231 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #08111f;
+    --panel: #111e30;
+    --border: #26374d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 30px;
+}
+
+header p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0a1626;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.potassium {
+    background: #38bdf8;
+}
+
+.chloride {
+    background: #f5a742;
+}
+
+.dna {
+    background: #f472b6;
+}
+
+.membrane {
+    background: #94a3b8;
+}
+
+.control {
+    margin-bottom: 28px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.control label span {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    flex: 1;
+    border: none;
+    border-radius: 7px;
+    padding: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+#startBtn {
+    background: #0284c7;
+}
+
+#pauseBtn {
+    background: #475569;
+}
+
+#resetBtn {
+    background: #475569;
+}
+
+.dna-button {
+    width: 100%;
+    margin-top: 12px;
+    background: #be185d;
+}
+
+.readings {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.reading {
+    background: #0a1626;
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+.reading p {
+    margin: 0 0 7px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reading h3 {
+    margin: 0;
+    color: #2dd4bf;
+    font-size: 24px;
+}
+
+#status {
+    margin-top: 18px;
+    padding: 12px;
+    background: #0a1626;
+    border-radius: 7px;
+    text-align: center;
+    color: #2dd4bf;
+    font-size: 14px;
+}
+
+.graph-panel {
+    grid-column: 1 / -1;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .graph-panel {
+        grid-column: auto;
+    }
+
+}

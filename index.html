@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Nanopore Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Virtual Nanopore Laboratory</h1>
+        <p>Explore the principle of nanopore sensing</p>
+    </header>
+
+    <main class="container">
+
+        <section class="panel simulation-panel">
+
+            <h2>Nanopore Simulation</h2>
+
+            <canvas id="nanoporeCanvas"
+                    width="700"
+                    height="460">
+            </canvas>
+
+            <div class="legend">
+                <span><i class="dot potassium"></i> K⁺ ions</span>
+                <span><i class="dot chloride"></i> Cl⁻ ions</span>
+                <span><i class="dot dna"></i> DNA</span>
+                <span><i class="dot membrane"></i> Membrane</span>
+            </div>
+
+            <div id="status">
+                Open pore — Ready
+            </div>
+
+        </section>
+
+        <section class="panel controls-panel">
+
+            <h2>Experimental Parameters</h2>
+
+            <div class="control">
+                <label for="voltage">
+                    Applied Voltage
+                    <span id="voltageValue">180 mV</span>
+                </label>
+
+                <input type="range"
+                       id="voltage"
+                       min="0"
+                       max="300"
+                       value="180"
+                       step="10">
+            </div>
+
+            <div class="control">
+                <label for="diameter">
+                    Nanopore Diameter
+                    <span id="diameterValue">5 nm</span>
+                </label>
+
+                <input type="range"
+                       id="diameter"
+                       min="1"
+                       max="15"
+                       value="5"
+                       step="0.5">
+            </div>
+
+            <div class="control">
+                <label for="concentration">
+                    KCl Concentration
+                    <span id="concentrationValue">1 M</span>
+                </label>
+
+                <input type="range"
+                       id="concentration"
+                       min="0.1"
+                       max="2"
+                       value="1"
+                       step="0.1">
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn">▶ Start</button>
+                <button id="pauseBtn">Ⅱ Pause</button>
+                <button id="resetBtn">↻ Reset</button>
+            </div>
+
+            <button id="dnaBtn" class="dna-button">
+                Introduce DNA
+            </button>
+
+            <div class="readings">
+
+                <div class="reading">
+                    <p>Open Pore Current</p>
+                    <h3 id="openCurrent">0.00 nA</h3>
+                </div>
+
+                <div class="reading">
+                    <p>Measured Current</p>
+                    <h3 id="measuredCurrent">0.00 nA</h3>
+                </div>
+
+                <div class="reading">
+                    <p>Current Blockade</p>
+                    <h3 id="blockade">0.00%</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel graph-panel">
+
+            <h2>Real-time Ionic Current</h2>
+
+            <canvas id="graphCanvas"
+                    width="1000"
+                    height="280">
+            </canvas>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Educational nanopore simulator |
+        Simplified physical model
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
